@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="245" viewBox="0 0 1080 245">
+<title>Proxy Vendor Rotation offline demo</title>
+<rect width="1080" height="245" rx="18" fill="#101923"/>
+<path d="M0 61H1080" stroke="#2b3c4e"/>
+<g font-family="DejaVu Sans Mono,monospace" font-size="19" fill="#deebfa" xml:space="preserve">
+<circle cx="32" cy="31" r="7" fill="#78dced"/>
+<text x="54" y="38" fill="#78dced" font-weight="bold">OFFLINE DEMO</text>
+<text x="1046" y="38" text-anchor="end" fill="#a2b5cb">proxy-vendor-rotation</text>
+<text x="32" y="104" fill="#78dced">$ python demo.py</text>
+<text x="32" y="145">2026-12-24 16:33:07,850 | INFO | Websitecode: 101 | vendor-a -&gt; vendor-b | Updated</text>
+<text x="32" y="177">2026-12-24 16:33:07,850 | INFO | Websitecode: 101 | Proxy: vendor-b | Skipped</text>
+<text x="32" y="209">Verified 3 reads and 1 update</text></g></svg>

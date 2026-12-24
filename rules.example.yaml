@@ -1,0 +1,7 @@
+rules:
+  - websitecode: 101
+    enabled: false
+    target_proxies: [vendor-a]
+    replacement_proxies: [vendor-b]
+    internalAuthentication: ""
+    validationGroup: ""
