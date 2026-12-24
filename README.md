@@ -1,19 +1,35 @@
 # Proxy Vendor Rotation
 
-Rotate selected proxy vendors through a REST API and verify each change with a second read.
+![Three requests to read, update and verify a vendor](docs/requests.svg)
 
-![One update, then a skip — synthetic demo output](docs/snapshot.svg)
+**What happens if the same rule runs twice?** The first pass replaces `vendor-a` with `vendor-b` and reads the result back. The next pass reads `vendor-b` and skips the write because it falls outside the target list.
 
-**One update, then a skip** · [Plain text](docs/output.txt)
-
-The demo changes vendor-a to vendor-b and verifies the response. A second pass skips the site because its vendor is no longer a target. All HTTP calls in the demo use a mock session.
+### Decision path
 
 ```mermaid
 flowchart LR
-    A["YAML policy"] --> B["Vendor lookup"] --> C["API update"] --> D["Read back"]
+    A{Enabled?} -->|Yes| B{Vendor targeted?}
+    A -->|No| C[Skip]
+    B -->|No| C
+    B -->|Yes| D[Choose replacement]
+    D --> E[PUT then GET]
+    E --> F{Matches?}
+    F -->|Yes| G[Verified]
+    F -->|No| H[Report failure]
 ```
 
-## Try it offline
+[The mock session](demo.py) checks that the two passes together issue three reads and one update.
+
+<details>
+<summary>View the offline terminal run</summary>
+
+![One update, then a skip — synthetic demo output](docs/snapshot.svg)
+
+[Read the demo output](docs/output.txt)
+
+</details>
+
+## Replay both passes
 
 Use Python 3.11 or newer. From the repository root on Linux or macOS, run
 
